@@ -37,7 +37,7 @@ urlpatterns = [
     path('offline/', pwa.offline_view, name='pwa_offline'),
     path('', include('shops.urls')),
     # Private uploads are only reachable through the permission-checked views in accounts.
-    re_path(r'^media/(rider_docs|face_selfies|id_documents|shop_docs)/', _private_media_404),
+    re_path(r'^media/(rider_docs|face_selfies|id_documents|shop_docs|proof_photos)/', _private_media_404),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 if not settings.DEBUG and settings.SERVE_MEDIA:

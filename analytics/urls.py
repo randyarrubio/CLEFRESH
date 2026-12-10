@@ -1,7 +1,9 @@
 from django.urls import path
 from . import views
+from security.views import audit_log
 
 urlpatterns = [
+    path('security-log/', audit_log, name='security_log'),
     path('', views.admin_dashboard_view, name='admin_dashboard'),
     path('shops/', views.admin_shops_view, name='admin_shops'),
     path('shops/<int:shop_id>/action/', views.admin_approve_shop_view, name='admin_shop_action'),

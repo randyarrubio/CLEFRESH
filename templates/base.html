@@ -202,6 +202,7 @@
         <a href="{% url 'admin_transactions' %}"{% if request.resolver_match.url_name == 'admin_transactions' %} aria-current="page" class="active-nav"{% endif %}><i class="bi bi-credit-card topbar-nav-icon" aria-hidden="true"></i>Transactions</a>
         <a href="{% url 'admin_finance' %}"{% if request.resolver_match.url_name == 'admin_finance' %} aria-current="page" class="active-nav"{% endif %}><i class="bi bi-cash-stack topbar-nav-icon" aria-hidden="true"></i>Finance</a>
         <a href="{% url 'admin_analytics' %}"{% if request.resolver_match.url_name == 'admin_analytics' %} aria-current="page" class="active-nav"{% endif %}><i class="bi bi-bar-chart topbar-nav-icon" aria-hidden="true"></i>Analytics</a>
+        <a href="{% url 'security_log' %}"><i class="bi bi-shield-lock" aria-hidden="true"></i> Security log</a>
         <a href="#" data-broadcast-modal><i class="bi bi-megaphone topbar-nav-icon" aria-hidden="true"></i>Broadcast</a>
       {% elif user.is_authenticated and user.is_superuser %}
         <a href="{% url 'admin_dashboard' %}"{% if request.resolver_match.url_name == 'admin_dashboard' %} aria-current="page" class="active-nav"{% endif %}><i class="bi bi-speedometer2 topbar-nav-icon" aria-hidden="true"></i>Dashboard</a>
@@ -211,6 +212,7 @@
         <a href="{% url 'admin_transactions' %}"{% if request.resolver_match.url_name == 'admin_transactions' %} aria-current="page" class="active-nav"{% endif %}><i class="bi bi-credit-card topbar-nav-icon" aria-hidden="true"></i>Transactions</a>
         <a href="{% url 'admin_finance' %}"{% if request.resolver_match.url_name == 'admin_finance' %} aria-current="page" class="active-nav"{% endif %}><i class="bi bi-cash-stack topbar-nav-icon" aria-hidden="true"></i>Finance</a>
         <a href="{% url 'admin_analytics' %}"{% if request.resolver_match.url_name == 'admin_analytics' %} aria-current="page" class="active-nav"{% endif %}><i class="bi bi-bar-chart topbar-nav-icon" aria-hidden="true"></i>Analytics</a>
+        <a href="{% url 'security_log' %}"><i class="bi bi-shield-lock" aria-hidden="true"></i> Security log</a>
         <a href="#" data-broadcast-modal><i class="bi bi-megaphone topbar-nav-icon" aria-hidden="true"></i>Broadcast</a>
       {% elif is_shop_site and shop %}
         <a href="{% url 'shop_detail' shop.id %}">{{ shop.name|truncatechars:18 }}</a>
@@ -302,6 +304,7 @@
       <a href="{% url 'admin_transactions' %}" onclick="toggleMobileMenu()"{% if request.resolver_match.url_name == 'admin_transactions' %} class="active-nav"{% endif %}><i class="bi bi-credit-card" aria-hidden="true"></i> Transactions</a>
       <a href="{% url 'admin_finance' %}" onclick="toggleMobileMenu()"{% if request.resolver_match.url_name == 'admin_finance' %} class="active-nav"{% endif %}><i class="bi bi-cash-stack" aria-hidden="true"></i> Finance</a>
       <a href="{% url 'admin_analytics' %}" onclick="toggleMobileMenu()"{% if request.resolver_match.url_name == 'admin_analytics' %} class="active-nav"{% endif %}><i class="bi bi-bar-chart" aria-hidden="true"></i> Analytics</a>
+        <a href="{% url 'security_log' %}"><i class="bi bi-shield-lock" aria-hidden="true"></i> Security log</a>
       <a href="#" data-broadcast-modal onclick="toggleMobileMenu()"><i class="bi bi-megaphone" aria-hidden="true"></i> Broadcast</a>
     {% elif user.is_authenticated and user.is_superuser %}
       <a href="{% url 'admin_dashboard' %}" onclick="toggleMobileMenu()"{% if request.resolver_match.url_name == 'admin_dashboard' %} class="active-nav"{% endif %}><i class="bi bi-speedometer2" aria-hidden="true"></i> Dashboard</a>
@@ -311,6 +314,7 @@
       <a href="{% url 'admin_transactions' %}" onclick="toggleMobileMenu()"{% if request.resolver_match.url_name == 'admin_transactions' %} class="active-nav"{% endif %}><i class="bi bi-credit-card" aria-hidden="true"></i> Transactions</a>
       <a href="{% url 'admin_finance' %}" onclick="toggleMobileMenu()"{% if request.resolver_match.url_name == 'admin_finance' %} class="active-nav"{% endif %}><i class="bi bi-cash-stack" aria-hidden="true"></i> Finance</a>
       <a href="{% url 'admin_analytics' %}" onclick="toggleMobileMenu()"{% if request.resolver_match.url_name == 'admin_analytics' %} class="active-nav"{% endif %}><i class="bi bi-bar-chart" aria-hidden="true"></i> Analytics</a>
+        <a href="{% url 'security_log' %}"><i class="bi bi-shield-lock" aria-hidden="true"></i> Security log</a>
       <a href="#" data-broadcast-modal onclick="toggleMobileMenu()"><i class="bi bi-megaphone" aria-hidden="true"></i> Broadcast</a>
     {% elif is_shop_site and shop %}
       <a href="{% url 'shop_detail' shop.id %}" onclick="toggleMobileMenu()"><i class="bi bi-shop" aria-hidden="true"></i> {{ shop.name|truncatechars:24 }}</a>

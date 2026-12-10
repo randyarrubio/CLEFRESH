@@ -1,7 +1,9 @@
 from django.urls import path
 from . import views
+from security.views import verify
 
 urlpatterns = [
+    path('verify-sign-in/', verify, name='security_verify'),
     path('register/', views.register_view, name='register'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Security Log - CLEFRESH{% endblock %}
+{% block content %}<div class="page-shell">
+<h1>Security log</h1><p>Sign-ins, session expiry and recorded changes. Entries cannot be edited or deleted through this application. User IDs are retained without names or credentials.</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>Time</th><th>User ID</th><th>Role</th><th>Action</th><th>Record</th><th>Result</th></tr></thead><tbody>
+{% for event in events %}<tr><td>{{ event.created_at|date:'Y-m-d H:i:s' }}</td><td>{{ event.actor_id_snapshot|default:'System / anonymous' }}</td><td>{{ event.role|default:'-' }}</td><td>{{ event.action }}</td><td>{{ event.target|default:'-' }}</td><td>{{ event.result }}</td></tr>{% empty %}<tr><td colspan="6">No recorded events.</td></tr>{% endfor %}</tbody></table></div>
+<nav aria-label="Security log pages">{% if events.has_previous %}<a href="?page={{ events.previous_page_number }}">Previous</a>{% endif %} Page {{ events.number }} of {{ events.paginator.num_pages }} {% if events.has_next %}<a href="?page={{ events.next_page_number }}">Next</a>{% endif %}</nav>
+</div>{% endblock %}

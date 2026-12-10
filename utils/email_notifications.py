@@ -199,3 +199,16 @@ def send_email_notification(event_type, user, order=None, extra=None, force=Fals
         _deliver_formspree(*args, in_thread=False)
     else:
         threading.Thread(target=_deliver_formspree, args=args, daemon=True).start()
+
+
+def send_login_verification(user, code):
+    """Synchronous security email: fail closed, never use Formspree or log the code."""
+    from orders.models import EmailLog
+    subject = 'CLEFRESH sign-in verification'
+    body = f'Your sign-in code is {code}. It expires in 5 minutes. Do not share it.'
+    if not _smtp_configured() and settings.EMAIL_BACKEND != 'django.core.mail.backends.locmem.EmailBackend':
+        raise RuntimeError('Transactional email is not configured.')
+    _deliver_smtp(user.email, subject, body)
+    EmailLog.objects.create(recipient_email=user.email, subject=subject,
+        body_preview='[redacted: one-time sign-in code]', triggered_by='login_verification',
+        formspree_response_status=202)

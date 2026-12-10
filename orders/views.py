@@ -538,3 +538,27 @@ def api_order_status_view(request, order_id):
             data['rider_lng'] = loc.longitude
             data['rider_updated_at'] = loc.updated_at.isoformat()  # lets the page flag stale positions
     return JsonResponse(data)
+
+
+@login_required
+def serve_proof_photo(request, proof_id):
+    from django.http import FileResponse
+    from .models import PhotoProof
+    from shops.access import staff_shop
+    proof = get_object_or_404(PhotoProof.objects.select_related('order__shop'), pk=proof_id)
+    order, user = proof.order, request.user
+    allowed = user.is_superuser or user.role == 'admin'
+    allowed = allowed or (user.role == 'customer' and order.customer_id == user.pk)
+    allowed = allowed or (user.role == 'rider' and order.rider_id == user.pk)
+    if user.role in ('shop_owner', 'attendant'):
+        shop = staff_shop(user)
+        allowed = allowed or bool(shop and order.shop_id == shop.pk)
+    if not allowed:
+        raise Http404
+    try:
+        response = FileResponse(proof.photo.open('rb'))
+    except (FileNotFoundError, OSError):
+        raise Http404
+    response['Cache-Control'] = 'private, no-store'
+    response['X-Content-Type-Options'] = 'nosniff'
+    return response

@@ -39,6 +39,7 @@ server {
     location ^~ /media/rider_docs/  { deny all; }
     location ^~ /media/face_selfies/ { deny all; }
     location ^~ /media/id_documents/ { deny all; }
+    location ^~ /media/proof_photos/ { deny all; }
     location ^~ /media/shop_docs/   { deny all; }
     location /media/ {
         alias /srv/clefresh/media/;

@@ -234,7 +234,7 @@
             {% for proof in proofs %}
               <div class="proof-item">
                 <span class="badge badge-service">{{ proof.get_proof_type_display }}</span>
-                <img src="{{ proof.photo.url }}" alt="{{ proof.get_proof_type_display }} photo for order #{{ order.id }}" loading="lazy" decoding="async" class="proof-img">
+                <img src="{% url 'serve_proof_photo' proof.id %}" alt="{{ proof.get_proof_type_display }} photo for order #{{ order.id }}" loading="lazy" decoding="async" class="proof-img">
               </div>
             {% endfor %}
           </div>

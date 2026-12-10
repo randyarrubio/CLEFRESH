@@ -10,7 +10,11 @@ class OrderServiceInline(admin.TabularInline):
 class OrderStatusLogInline(admin.TabularInline):
     model = OrderStatusLog
     extra = 0
-    readonly_fields = ('timestamp',)
+    readonly_fields = ('status', 'note', 'timestamp')
+    can_delete = False
+
+    def has_add_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(Order)

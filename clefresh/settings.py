@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     'reviews',
     'notifications',
     'analytics',
+    'security',
 ]
 
 MIDDLEWARE = [
@@ -49,6 +50,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'allauth.account.middleware.AccountMiddleware',
+    'security.middleware.SecurityMiddleware',
 ]
 
 # Enable only when TLS is terminated by a trusted reverse proxy.
@@ -312,3 +314,9 @@ SOCIALACCOUNT_PROVIDERS = {
         # accounts.apps._sync_google_social_app on each migrate).
     },
 }
+
+# Security policy. Privileged verification is enabled after email delivery is checked.
+SESSION_IDLE_TIMEOUT = config('SESSION_IDLE_TIMEOUT', default=900, cast=int)
+PASSWORD_RESET_TIMEOUT = config('PASSWORD_RESET_TIMEOUT', default=1800, cast=int)
+PRIVILEGED_MFA_REQUIRED = config('PRIVILEGED_MFA_REQUIRED', default=False, cast=bool)
+SECURITY_AUDIT_KEY = config('SECURITY_AUDIT_KEY', default='') or SECRET_KEY
