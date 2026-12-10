@@ -9,7 +9,7 @@ Implemented controls:
 
 ## Railway deployment
 
-The repository configuration runs migrations, creates the shared database cache table, collects static files, then starts Gunicorn. Use DATABASE_URL for PostgreSQL. Required production settings: DEBUG=False, TRUST_X_FORWARDED_PROTO=True for Railway's trusted TLS proxy, SECURE_SSL_REDIRECT=True, SESSION_COOKIE_SECURE=True, CSRF_COOKIE_SECURE=True, SECURE_HSTS_SECONDS=3600, CACHE_BACKEND=db (or configured Redis), and the correct SITE_URL/ALLOWED_HOSTS/CSRF_TRUSTED_ORIGINS. Start with one-hour HSTS; do not enable preload or subdomains without checking every hostname. Run `manage.py check --deploy` after release.
+The .railway/railway.ts configuration runs migrations before deployment, then creates the shared database cache table, collects static files and starts Gunicorn. Variables remain managed privately in Railway. Review railway config plan before applying configuration; never apply a plan that unexpectedly deletes resources. Use DATABASE_URL for PostgreSQL. Required production settings: DEBUG=False, TRUST_X_FORWARDED_PROTO=True for Railway's trusted TLS proxy, SECURE_SSL_REDIRECT=True, SESSION_COOKIE_SECURE=True, CSRF_COOKIE_SECURE=True, SECURE_HSTS_SECONDS=3600, CACHE_BACKEND=db (or configured Redis), and the correct SITE_URL/ALLOWED_HOSTS/CSRF_TRUSTED_ORIGINS. Start with one-hour HSTS; do not enable preload or subdomains without checking every hostname. Run `manage.py check --deploy` after release.
 
 ## Backup and restore rehearsal
 
@@ -32,3 +32,5 @@ Keep customer financial/identity data only for an approved purpose and retention
 ## Release validation (10 December 2026)
 
 The full 260-test suite passed against the patched Django/allauth/Requests/Pillow versions using the fast test-only password hasher and synchronous mocked email behavior. The ten security tests cover authorization, public proof blocking, inactivity, code replay/session binding/attempt limits/expiry/delivery failure, audit permissions and encrypted backup integrity. A separate synthetic-data rehearsal restored users, a password login, an order amount, media and signed audit records into a new SQLite database. This is local recovery evidence, not a production recovery-time measurement. Google-only dependencies are explicit: Requests, PyJWT and cryptography; unused OAuth1 support is not installed.
+
+Final dependency audit: no known vulnerabilities in the resolved requirements, including PyJWT 2.15.0. Production HSTS is scoped to the service hostname; subdomain coverage and preload are intentionally not enabled.

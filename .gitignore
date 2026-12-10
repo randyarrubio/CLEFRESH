@@ -35,3 +35,6 @@ logs/*.log.*
 
 # Local database must never be shipped to GitHub
 db.sqlite3
+
+# Railway configuration SDK dependencies
+node_modules/
