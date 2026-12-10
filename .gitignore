@@ -32,3 +32,6 @@ tmp/
 output/
 logs/*.log.*
 *.backup.enc
+
+# Local database must never be shipped to GitHub
+db.sqlite3

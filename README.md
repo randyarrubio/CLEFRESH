@@ -7,7 +7,7 @@ CLEFRESH is a Django laundry shop booking platform. Customers can find shops, bo
 - Python 3.13 (the project is tested and deployed with this version)
 - pip
 
-The application uses the tracked SQLite database by default. PostgreSQL is supported for production via `DATABASE_URL`. Payment processing, Google Maps, Google sign-in, and email require credentials from their respective providers; the app can be explored locally without configuring those integrations.
+The application uses a local, Git-ignored SQLite database by default. PostgreSQL is supported for production via `DATABASE_URL`. Payment processing, Google Maps, Google sign-in, and email require credentials from their respective providers; the app can be explored locally without configuring those integrations.
 
 ## Local setup
 
@@ -41,7 +41,7 @@ For deployments that enable `STATIC_HASHED_FILENAMES`, run `python manage.py col
 
 ## Data, uploads, and GitHub
 
-The current `db.sqlite3` is tracked and will be included in Git commits. Inspect it for personal or customer data before pushing to a public repository. Dated SQLite backups, `.env`, logs, machine-local settings, and uploaded media are excluded. Media files are stored outside Git, so database rows may refer to files absent from a clone. Keep production database and media backups in private storage. Removing a database from a future commit does not erase it from earlier Git history.
+The local `db.sqlite3` is excluded from new commits. Earlier Git history may still contain the previously tracked database; review that history privately and rotate any exposed credentials. Dated backups, `.env`, logs and uploaded media are also excluded. Keep production database and media backups in private storage. A fresh clone starts with an empty database after migrations.
 
 ## Tests
 
